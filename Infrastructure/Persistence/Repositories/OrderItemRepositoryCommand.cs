@@ -1,0 +1,18 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Domain.Entities;
+using Application.Common.Interfaces.Repositories;
+using Infrastructure.Persistence.Context;
+
+namespace Infrastructure.Persistence.Repositories;
+
+public class OrderItemRepositoryCommand : GenericRepositoryCommand<OrderItem>, IOrderItemRepositoryCommand
+{
+    public OrderItemRepositoryCommand(ApplicationDbContext context) : base(context)
+    {
+    }
+
+    public async Task AddRangeAsync(IEnumerable<OrderItem> items, CancellationToken cancellationToken = default)
+    {
+        await _dbSet.AddRangeAsync(items, cancellationToken);
+    }
+}

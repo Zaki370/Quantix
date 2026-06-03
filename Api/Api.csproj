@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	  <UserSecretsId>98c5a3e4-760a-43b5-b4d3-8d108a9dfae4</UserSecretsId>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<!-- OpenAPI / Swagger -->
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.25" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.9.0" />
+
+		<!-- Entity Framework (Design-time) -->
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.10">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+
+		<!-- Logging -->
+		<PackageReference Include="Serilog.AspNetCore" Version="8.0.3" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Application\Application.csproj" />
+		<ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="License\" />
+		<Folder Include="Resources\" />
+		<Folder Include="wwwroot\images\products\" />
+	</ItemGroup>
+
+	<!--<ItemGroup>
+		<None Include="License\public.pem" CopyToOutputDirectory="Always" />
+	</ItemGroup>-->
+
+
+</Project>

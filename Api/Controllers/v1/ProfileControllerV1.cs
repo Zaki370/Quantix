@@ -1,0 +1,44 @@
+﻿    using Api.Extensions;
+using Application.Features.Profile.Commands.UpdateOwnProfile;
+using Application.Features.Profile.Queries.GetOwnerProfile;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Api.Controllers.v1;
+
+[Authorize]
+public class ProfileControllerV1 : BaseApiController
+{
+
+    [HttpPut("me")]
+    public async Task<IActionResult> UpdateOwnProfile([FromBody] UpdateOwnerProfileCommand command)
+    {
+        var userId = User.GetUserId();
+
+        var finalCommand = new UpdateOwnerProfileCommand
+        {
+            CurrentUserId = userId,
+            FirstName = command.FirstName,
+            LastName = command.LastName,
+            PhoneNumbers = command.PhoneNumbers,
+            Addresses = command.Addresses
+        };
+
+        await Mediator.Send(finalCommand, HttpContext.RequestAborted);
+
+        return NoContent();
+    }
+
+    [HttpGet("me")]
+    public async Task<IActionResult> GetOwnerProfile()
+    {
+        var userId = User.GetUserId();
+
+        var result = await Mediator.Send(new GetOwnerProfileQuery
+        {
+            CurrentUserId = userId
+        });
+
+        return Ok(result);
+    }
+}

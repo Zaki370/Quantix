@@ -1,0 +1,20 @@
+{
+  "invite": {
+    "subject": "Einladung zu Quantix",
+    "greeting": "Willkommen bei Quantix!",
+    "message": "Sie wurden eingeladen, sich bei Quantix zu registrieren.",
+    "button": "Registrierung abschließen",
+    "valid": "Der Link ist 7 Tage gültig.",
+    "signature": "Ihr Quantix Team"
+  },
+  "mfa": {
+    "subject": "Ihr MFA Code",
+    "message": "Ihr Code für Quantix ist:",
+    "valid": "Dieser Code ist 5 Minuten gültig."
+  },
+  "password_reset": {
+    "subject": "Passwort zurücksetzen",
+    "message": "Klicken Sie hier um Ihr Passwort zurückzusetzen:",
+    "valid": "Der Link ist 1 Stunde gültig."
+  }
+}

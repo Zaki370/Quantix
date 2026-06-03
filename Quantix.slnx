@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Tests/">
+    <Project Path="IntegrationTests/IntegrationTests.csproj" Id="44746b0b-4c22-4c39-92cb-d880d1b49817" />
+    <Project Path="UnitTests/UnitTests.csproj" Id="0a3e67c4-b253-4b2c-b13f-1b739e9f5e1b" />
+  </Folder>
+  <Project Path="Api/Api.csproj" />
+  <Project Path="Application/Application.csproj" />
+  <Project Path="Domain/Domain.csproj" />
+  <Project Path="Infrastructure/Infrastructure.csproj" />
+</Solution>
