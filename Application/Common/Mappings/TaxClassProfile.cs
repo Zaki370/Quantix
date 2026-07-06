@@ -2,7 +2,7 @@
 using Application.Features.TaxClass.Commands.UpdateTaxClass;
 using Application.Features.TaxClass.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Classification;
 using Domain.Enums;
 
 namespace Application.Common.Mappings;
@@ -18,10 +18,9 @@ public class TaxClassProfile : Profile
             .ForMember(dest => dest.Name, opt => opt.MapFrom((src, dest, _, ctx) =>
             {
                 var lang = (Language)ctx.Items["lang"];
-                var langStr = lang.ToString();
 
                 var translation = src.Translations
-                    .FirstOrDefault(t => t.Language == langStr)
+                    .FirstOrDefault(t => t.Language == lang)
                     ?? src.Translations.First();
 
                 return translation.Name;
@@ -29,10 +28,9 @@ public class TaxClassProfile : Profile
             .ForMember(dest => dest.Description, opt => opt.MapFrom((src, dest, _, ctx) =>
             {
                 var lang = (Language)ctx.Items["lang"];
-                var langStr = lang.ToString();
 
                 var translation = src.Translations
-                    .FirstOrDefault(t => t.Language == langStr)
+                    .FirstOrDefault(t => t.Language == lang)
                     ?? src.Translations.First();
 
                 return translation.Description;
@@ -49,7 +47,7 @@ public class TaxClassProfile : Profile
         CreateMap<CreateTaxClassCommand, TaxClass>()
             .ForMember(dest => dest.Id, opt => opt.Ignore())
             .ForMember(dest => dest.Translations, opt => opt.Ignore())
-            .ForMember(dest => dest.Products, opt => opt.Ignore())
+            .ForMember(dest => dest.ProductVariants, opt => opt.Ignore())
             .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
             .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore());
 
@@ -69,7 +67,7 @@ public class TaxClassProfile : Profile
         //
         CreateMap<UpdateTaxClassCommand, TaxClass>()
             .ForMember(dest => dest.Translations, opt => opt.Ignore())
-            .ForMember(dest => dest.Products, opt => opt.Ignore())
+            .ForMember(dest => dest.ProductVariants, opt => opt.Ignore())
             .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
             .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore());
 

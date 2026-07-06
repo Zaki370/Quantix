@@ -3,7 +3,7 @@ using Application.Common.Interfaces.Repositories;
 using Application.Dtos;
 using Application.Features.Store.Commands.CreateStore;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Stores;
 using MediatR;
 
 public class CreateStoreCommandHandler

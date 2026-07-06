@@ -1,7 +1,7 @@
 ﻿using Application.Features.Users.Commands.CreateUserByAdmin;
 using Application.Features.Users.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Identity;
 
 namespace Application.Common.Mappings;
 

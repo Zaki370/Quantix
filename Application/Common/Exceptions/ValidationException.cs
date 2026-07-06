@@ -31,5 +31,11 @@ public class ValidationException : BaseException
         Errors = new Dictionary<string, string[]>();
     }
 
+    public ValidationException(List<ErrorCode> errorCodes, string message = "Validierungsfehler aufgetreten")
+        : base(ErrorCode.VALIDATION_ERROR, message)
+    {
+        Errors = new Dictionary<string, string[]>();
+    }
+
     public IDictionary<string, string[]> Errors { get; set; }
 }

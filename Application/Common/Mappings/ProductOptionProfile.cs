@@ -1,9 +1,9 @@
 ﻿using Application.Features.ProductOption.Dtos;
 using Application.Features.ProductOption.Commands.CreateProductOption;
 using AutoMapper;
-using Domain.Entities;
 using Domain.Enums;
 using Application.Features.ProductOption.Commands.UpdateProductOption;
+using Domain.Entities.Catalog;
 
 namespace Application.Common.Mappings;
 

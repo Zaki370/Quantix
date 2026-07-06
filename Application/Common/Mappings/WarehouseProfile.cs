@@ -2,7 +2,7 @@
 using Application.Features.Warehouse.Commads.UpdateWarehouse;
 using Application.Features.Warehouse.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Inventory;
 using Domain.Enums;
 
 namespace Application.Common.Mappings;

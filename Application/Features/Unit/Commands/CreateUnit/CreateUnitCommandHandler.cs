@@ -2,7 +2,7 @@
 using Application.Common.Interfaces.Repositories;
 using Application.Features.Unit.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Classification;
 using MediatR;
 
 namespace Application.Features.Unit.Commands.CreateUnit;
@@ -29,7 +29,7 @@ public class CreateUnitCommandHandler
         CancellationToken cancellationToken)
     {
         // CREATE ENTITY
-        var unit = _mapper.Map<Domain.Entities.Unit>(request);
+        var unit = _mapper.Map<Domain.Entities.Classification.Unit>(request);
 
         // CREATE TRANSLATION
         var translation = _mapper.Map<UnitTranslation>(request);

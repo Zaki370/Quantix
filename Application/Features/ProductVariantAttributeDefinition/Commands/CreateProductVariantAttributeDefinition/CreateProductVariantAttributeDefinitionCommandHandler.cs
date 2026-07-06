@@ -27,7 +27,7 @@ public class CreateProductVariantAttributeDefinitionCommandHandler
         CreateProductVariantAttributeDefinitionCommand request,
         CancellationToken cancellationToken)
     {
-        var entity = _mapper.Map<Domain.Entities.ProductVariantAttributeDefinition>(request);
+        var entity = _mapper.Map<Domain.Entities.Catalog.Attributes.ProductVariantAttributeDefinition>(request);
 
         await _command.AddAsync(entity, cancellationToken);
         await _uow.SaveChangesAsync(cancellationToken);

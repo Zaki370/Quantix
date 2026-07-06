@@ -1,5 +1,5 @@
 ﻿using Application.Common.Interfaces.Repositories;
-using Domain.Entities;
+using Domain.Entities.Inventory;
 using Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,14 +17,14 @@ public class StockBatchRepositoryQuery : IStockBatchRepositoryQuery
     public async Task<StockBatch?> GetByIdWithStockAsync(Guid id, CancellationToken cancellationToken = default)
     {
         return await _context.StockBatches
-            .Include(sb => sb.Stock)
+            .Include(sb => sb.VariantStock)
             .FirstOrDefaultAsync(sb => sb.Id == id, cancellationToken);
     }
 
     public async Task<IReadOnlyList<StockBatch>> GetByStockIdAsync(Guid stockId, CancellationToken cancellationToken = default)
     {
         return await _context.StockBatches
-            .Where(sb => sb.StockId == stockId)
+            .Where(sb => sb.VariantStockId == stockId)
             .OrderBy(sb => sb.ExpiresAt) // FIFO: älteste zuerst
             .ToListAsync(cancellationToken);
     }
@@ -33,7 +33,7 @@ public class StockBatchRepositoryQuery : IStockBatchRepositoryQuery
     {
         return await _context.StockBatches
             .Where(sb => sb.BatchNumber == batchNumber)
-            .Include(sb => sb.Stock)
+            .Include(sb => sb.VariantStock)
             .ToListAsync(cancellationToken);
     }
 
@@ -42,7 +42,7 @@ public class StockBatchRepositoryQuery : IStockBatchRepositoryQuery
         var expiryDate = DateTime.UtcNow.AddDays(daysThreshold);
         return await _context.StockBatches
             .Where(sb => sb.ExpiresAt.HasValue && sb.ExpiresAt <= expiryDate && sb.Quantity > 0)
-            .Include(sb => sb.Stock)
+            .Include(sb => sb.VariantStock)
             .OrderBy(sb => sb.ExpiresAt)
             .ToListAsync(cancellationToken);
     }
@@ -51,7 +51,7 @@ public class StockBatchRepositoryQuery : IStockBatchRepositoryQuery
     {
         return await _context.StockBatches
             .Where(sb => sb.ExpiresAt.HasValue && sb.ExpiresAt < DateTime.UtcNow && sb.Quantity > 0)
-            .Include(sb => sb.Stock)
+            .Include(sb => sb.VariantStock)
             .ToListAsync(cancellationToken);
     }
 }

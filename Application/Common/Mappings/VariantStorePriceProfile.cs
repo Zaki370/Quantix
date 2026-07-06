@@ -2,7 +2,7 @@
 using Application.Features.VariantStorePrice.Commands.UpdateVariantStorePrice;
 using Application.Features.VariantStorePrice.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Stores;
 
 namespace Application.Common.Mappings;
 

@@ -3,6 +3,7 @@ using Application.Common.Interfaces.Repositories;
 using Application.Features.ProductOption.Dtos;
 using AutoMapper;
 using Domain.Entities;
+using Domain.Entities.Catalog;
 using MediatR;
 
 namespace Application.Features.ProductOption.Commands.CreateProductOption;
@@ -32,7 +33,7 @@ public sealed class CreateProductOptionCommandHandler
         //
         // 1. ProductOption Grundentity aus Command mappen
         //
-        var option = _mapper.Map<Domain.Entities.ProductOption>(request);
+        var option = _mapper.Map<Domain.Entities.Catalog.ProductOption>(request);
 
         //
         // 2. Translation für ProductOption erzeugen

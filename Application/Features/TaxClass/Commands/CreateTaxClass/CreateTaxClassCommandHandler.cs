@@ -3,7 +3,7 @@ using Application.Common.Interfaces;
 using Application.Common.Interfaces.Repositories;
 using Application.Features.TaxClass.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Classification;
 using Domain.Enums;
 using MediatR;
 
@@ -40,7 +40,7 @@ public class CreateTaxClassCommandHandler
                 $"Eine Steuerklasse mit dem Namen '{request.Name}' existiert bereits.");
 
         // CREATE ENTITY
-        var entity = _mapper.Map<Domain.Entities.TaxClass>(request);
+        var entity = _mapper.Map<Domain.Entities.Classification.TaxClass>(request);
 
         // CREATE TRANSLATION
         var translation = _mapper.Map<TaxClassTranslation>(request);

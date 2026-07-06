@@ -1,12 +1,12 @@
 ﻿using Application.Common.Interfaces.Repositories;
-using Domain.Entities;
+using Domain.Entities.Classification;
 using Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Persistence.Repositories;
 
-public class MaterialRepositoryQuery
-    : GenericRepositoryQuery<Material>, IMaterialRepositoryQuery
+public class MaterialRepositoryQuery : TranslationRepositoryQuery<Material, MaterialTranslation>,
+      IMaterialRepositoryQuery
 {
     public MaterialRepositoryQuery(ApplicationDbContext context)
         : base(context)

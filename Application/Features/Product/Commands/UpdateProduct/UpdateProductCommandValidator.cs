@@ -14,8 +14,15 @@ public class UpdateProductCommandValidator : AbstractValidator<UpdateProductComm
 
         RuleFor(x => x.Slug)
             .NotEmpty()
-            .WithErrorCode(ErrorCode.PRODUCT_SLUG_REQUIRED.Code())
             .MaximumLength(200)
-            .WithErrorCode(ErrorCode.PRODUCT_SLUG_LENGTH_INVALID.Code());
+            .WithErrorCode(ErrorCode.PRODUCT_SLUG_INVALID.Code());
+
+        RuleFor(x => x.CategoryId)
+            .NotEmpty()
+            .WithErrorCode(ErrorCode.PRODUCT_CATEGORY_REQUIRED.Code());
+
+        RuleFor(x => x.BrandId)
+            .NotEmpty()
+            .WithErrorCode(ErrorCode.PRODUCT_BRAND_REQUIRED.Code());
     }
 }

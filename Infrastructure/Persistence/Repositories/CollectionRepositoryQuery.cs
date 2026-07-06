@@ -1,11 +1,12 @@
 using Application.Common.Interfaces.Repositories;
-using Domain.Entities;
+using Domain.Entities.Catalog;
 using Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Persistence.Repositories;
 
-public class CollectionRepositoryQuery : GenericRepositoryQuery<Collection>, ICollectionRepositoryQuery
+public class CollectionRepositoryQuery : TranslationRepositoryQuery<Collection, CollectionTranslation>,
+      ICollectionRepositoryQuery
 {
     public CollectionRepositoryQuery(ApplicationDbContext context) : base(context)
     {

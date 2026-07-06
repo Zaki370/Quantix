@@ -1,5 +1,5 @@
 ﻿using Application.Common.Models;
-using Domain.Entities;
+using Domain.Entities.Identity;
 
 namespace Application.Common.Interfaces.Repositories;
 

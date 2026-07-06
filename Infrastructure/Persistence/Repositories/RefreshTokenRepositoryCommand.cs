@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Domain.Entities;
 using Application.Common.Interfaces.Repositories;
 using Infrastructure.Persistence.Context;
+using Domain.Entities.Identity;
 
 namespace Infrastructure.Persistence.Repositories;
 

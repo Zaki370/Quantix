@@ -2,6 +2,7 @@
 using Application.Common.Interfaces.Repositories;
 using Application.Common.Settings;
 using Domain.Entities;
+using Domain.Entities.Identity;
 using MediatR;
 
 namespace Application.Features.Users.Commands.ForgotLoginPassword;

@@ -2,7 +2,7 @@
 using Application.Features.ShippingClass.Commands.UpdateShippingClass;
 using Application.Features.ShippingClass.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Classification;
 using Domain.Enums;
 
 namespace Application.Common.Mappings;
@@ -43,7 +43,7 @@ public class ShippingClassProfile : Profile
         CreateMap<CreateShippingClassCommand, ShippingClass>()
             .ForMember(dest => dest.Id, opt => opt.Ignore())
             .ForMember(dest => dest.Translations, opt => opt.Ignore())
-            .ForMember(dest => dest.Products, opt => opt.Ignore())
+            .ForMember(dest => dest.ProductVariants, opt => opt.Ignore())
             .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
             .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore());
 
@@ -63,7 +63,7 @@ public class ShippingClassProfile : Profile
         //
         CreateMap<UpdateShippingClassCommand, ShippingClass>()
             .ForMember(dest => dest.Translations, opt => opt.Ignore())
-            .ForMember(dest => dest.Products, opt => opt.Ignore())
+            .ForMember(dest => dest.ProductVariants, opt => opt.Ignore())
             .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
             .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore());
 

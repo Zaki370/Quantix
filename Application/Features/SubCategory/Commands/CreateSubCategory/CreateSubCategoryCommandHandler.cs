@@ -2,7 +2,7 @@
 using Application.Common.Interfaces.Repositories;
 using Application.Features.SubCategory.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Classification;
 using MediatR;
 
 namespace Application.Features.SubCategory.Commands.CreateSubCategory;
@@ -29,7 +29,7 @@ public class CreateSubCategoryCommandHandler
         CancellationToken cancellationToken)
     {
         // CREATE ENTITY
-        var entity = _mapper.Map<Domain.Entities.SubCategory>(request);
+        var entity = _mapper.Map<Domain.Entities.Classification.SubCategory>(request);
 
         // CREATE TRANSLATION
         var translation = _mapper.Map<SubCategoryTranslation>(request);

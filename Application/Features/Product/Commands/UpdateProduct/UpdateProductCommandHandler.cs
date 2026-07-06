@@ -27,18 +27,29 @@ public class UpdateProductCommandHandler
     }
 
     public async Task<ProductResponseDto> Handle(
-        UpdateProductCommand request,
-        CancellationToken cancellationToken)
+    UpdateProductCommand request,
+    CancellationToken cancellationToken)
     {
         var product = await _query.GetByIdAsync(request.Id, cancellationToken);
 
-        _mapper.Map(request, product);
+        if (product == null)
+            throw new Exception("Product not found");
+
+        product.CategoryId = request.CategoryId;
+        product.SubCategoryId = request.SubCategoryId;
+        product.BrandId = request.BrandId;
+
+        product.TaricCode = request.TaricCode;
+        product.CustomsTariffNumber = request.CustomsTariffNumber;
+        product.CountryOfOrigin = request.CountryOfOrigin;
+
+        product.Slug = request.Slug;
+        product.IsActive = request.IsActive;    
+        product.UpdatedAt = DateTime.UtcNow;
 
         _command.Update(product, cancellationToken);
         await _uow.SaveChangesAsync(cancellationToken);
-        return _mapper.Map<ProductResponseDto>(product, opt =>
-        {
-            opt.Items["lang"] = request.Language;
-        });
+
+        return _mapper.Map<ProductResponseDto>(product);
     }
 }

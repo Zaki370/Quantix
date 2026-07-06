@@ -2,7 +2,7 @@
 using Application.Common.Interfaces.Repositories;
 using Application.Features.Warehouse.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Inventory;
 using MediatR;
 
 namespace Application.Features.Warehouse.Commads.CreateWarehouse;
@@ -29,7 +29,7 @@ public class CreateWarehouseCommandHandler
         CancellationToken cancellationToken)
     {
         // CREATE ENTITY
-        var entity = _mapper.Map<Domain.Entities.Warehouse>(request);
+        var entity = _mapper.Map<Domain.Entities.Inventory.Warehouse>(request);
 
         // CREATE TRANSLATION
         var translation = _mapper.Map<WarehouseTranslation>(request);

@@ -1,4 +1,4 @@
-﻿using Domain.Entities;
+﻿using Domain.Entities.Inventory;
 
 namespace Application.Common.Interfaces.Repositories;
 
@@ -8,7 +8,7 @@ namespace Application.Common.Interfaces.Repositories;
 public interface IStockBatchRepositoryQuery
 {
     /// <summary>
-    /// Holt Batch mit Stock-Info
+    /// Holt Batch mit VariantStock-Info
     /// </summary>
     Task<StockBatch?> GetByIdWithStockAsync(Guid id, CancellationToken cancellationToken = default);
 

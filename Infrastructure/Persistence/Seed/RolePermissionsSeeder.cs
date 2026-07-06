@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Domain.Entities.Identity;
 using Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 

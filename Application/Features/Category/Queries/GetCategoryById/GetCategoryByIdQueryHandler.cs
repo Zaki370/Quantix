@@ -2,6 +2,7 @@
 using Application.Common.Interfaces.Repositories;
 using Application.Features.Category.Dtos;
 using AutoMapper;
+using Domain.Enums;
 using MediatR;
 
 namespace Application.Features.Category.Queries.GetCategoryById;
@@ -21,15 +22,15 @@ public class GetCategoryByIdQueryHandler
     }
 
     public async Task<CategoryResponseDto> Handle(
-        GetCategoryByIdQuery request,
-        CancellationToken cancellationToken)
+    GetCategoryByIdQuery request,
+    CancellationToken cancellationToken)
     {
-        var category = await _repo.GetByIdAsync(request.Id, cancellationToken)
-            ?? throw new NotFoundException(Domain.Enums.ErrorCode.CATEGORY_NOT_FOUND);
+        var category = await _repo.GetByIdWithTranslationAsync(
+            request.Id,
+            request.Language,
+            cancellationToken)
+            ?? throw new NotFoundException(ErrorCode.CATEGORY_NOT_FOUND);
 
-        return _mapper.Map<CategoryResponseDto>(category, opt =>
-        {
-            opt.Items["lang"] = request.Language;
-        });
+        return _mapper.Map<CategoryResponseDto>(category);
     }
 }

@@ -19,12 +19,12 @@ public class CreateCollectionCommandValidator : AbstractValidator<CreateCollecti
                 .WithErrorCode(ErrorCode.COLLECTION_DESCRIPTION_TOO_LONG.Code())
             .When(x => x.Description != null);
 
-        RuleFor(x => x.Slug)
-            .MaximumLength(200)
-                .WithErrorCode(ErrorCode.COLLECTION_SLUG_TOO_LONG.Code())
-            .Matches("^[a-z0-9-]+$")
-                .WithErrorCode(ErrorCode.COLLECTION_SLUG_INVALID.Code())
-            .When(x => !string.IsNullOrWhiteSpace(x.Slug));
+        //RuleFor(x => x.Slug)
+        //    .MaximumLength(200)
+        //        .WithErrorCode(ErrorCode.COLLECTION_SLUG_TOO_LONG.Code())
+        //    .Matches("^[a-z0-9-]+$")
+        //        .WithErrorCode(ErrorCode.COLLECTION_SLUG_INVALID.Code())
+        //    .When(x => !string.IsNullOrWhiteSpace(x.Slug));
 
         RuleFor(x => x.ImageUrl)
             .MaximumLength(2048)

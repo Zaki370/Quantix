@@ -1,5 +1,6 @@
 ﻿using Application.Common.Interfaces;
-using Domain.Entities;
+using Domain.Entities.Customers;
+using Domain.Entities.Identity;
 using Domain.Enums;
 
 namespace Infrastructure.Persistence.Seed;

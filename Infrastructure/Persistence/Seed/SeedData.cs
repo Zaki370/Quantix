@@ -1,5 +1,6 @@
 ﻿using Application.Common.Interfaces;
-using Domain.Entities;
+using Domain.Entities.Configuration;
+using Domain.Entities.Identity;
 using Infrastructure.Persistence.Context;
 
 namespace Infrastructure.Persistence.Seed;
@@ -25,8 +26,6 @@ public static class SeedData
             await UserRoleAssignmentsSeeder.SeedAsync(context);
             await context.SaveChangesAsync();
         }
-        await SeedSettingsAsync(uow);
-        await uow.SaveChangesAsync();
     }
 
     // ---------------------------------------------------------

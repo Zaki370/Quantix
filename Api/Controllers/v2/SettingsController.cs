@@ -3,19 +3,13 @@ using Api.Security.Attributes;
 using Application.Features.Settings.Commands.UpdateSettings;
 using Application.Features.Settings.Queries.GetSettings;
 using Domain.Enums;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 
 namespace Api.Controllers.v2;
 
-[ApiController]
-[Route("api/v2/settings")]
-public class SettingsController : ControllerBase
-{
-    private ISender? _mediator;
-    protected ISender Mediator => _mediator ??= HttpContext.RequestServices.GetRequiredService<ISender>();
-
+public class SettingsController : BaseApiController
+{    
     [HasPermission(Permission.ManageSettings)]
     [HttpPost("{key}")]
     public async Task<ActionResult<object>> SaveSettings(string key, [FromBody] JsonElement data)

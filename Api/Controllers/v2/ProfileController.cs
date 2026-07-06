@@ -1,20 +1,14 @@
 ﻿using Api.Extensions;
 using Application.Features.Profile.Commands.UpdateOwnProfile;
 using Application.Features.Profile.Queries.GetOwnerProfile;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers.v2;
 
 [Authorize]
-[ApiController]
-[Route("api/v2/profile")]
-public class ProfileController : ControllerBase
-{
-    private ISender? _mediator;
-    protected ISender Mediator => _mediator ??= HttpContext.RequestServices.GetRequiredService<ISender>();
-
+public class ProfileController : BaseApiController
+{    
     [HttpPut("me")]
     public async Task<IActionResult> UpdateOwnProfile([FromBody] UpdateOwnerProfileCommand command)
     {

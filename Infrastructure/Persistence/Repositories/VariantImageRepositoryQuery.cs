@@ -1,11 +1,11 @@
 ﻿using Application.Common.Interfaces.Repositories;
-using Domain.Entities;
+using Domain.Entities.Catalog;
 using Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Persistence.Repositories;
 
-public class VariantImageRepositoryQuery : GenericRepositoryQuery<VariantImage>, IVariantImageRepositoryQuery
+public class VariantImageRepositoryQuery : GenericRepositoryQuery<ProductVariantImage>, IVariantImageRepositoryQuery
 {
     public VariantImageRepositoryQuery(ApplicationDbContext context)
         : base(context)
@@ -13,7 +13,7 @@ public class VariantImageRepositoryQuery : GenericRepositoryQuery<VariantImage>,
         
     }
 
-    public async Task<IReadOnlyList<VariantImage>> GetByVariantIdAsync(Guid variantId, CancellationToken ct)
+    public async Task<IReadOnlyList<ProductVariantImage>> GetByVariantIdAsync(Guid variantId, CancellationToken ct)
     {
         return await _context.VariantImages
             .Where(x => x.ProductVariantId == variantId)

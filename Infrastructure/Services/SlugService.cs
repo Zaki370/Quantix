@@ -15,10 +15,7 @@ public class SlugService : ISlugService
         _productQuery = productQuery;
     }
 
-    public async Task<string> GenerateUniqueSlugAsync(
-        string baseText,
-        Guid storeId,
-        CancellationToken cancellationToken = default)
+    public async Task<string> GenerateUniqueSlugAsync(string baseText, CancellationToken cancellationToken = default)
     {
         var slug = ToSeoSlug(baseText);
 
@@ -29,7 +26,7 @@ public class SlugService : ISlugService
         var uniqueSlug = slug;
         var counter = 1;
 
-        while (await _productQuery.SlugExistsAsync(uniqueSlug, storeId, cancellationToken))
+        while (await _productQuery.SlugExistsAsync(uniqueSlug, cancellationToken))
         {
             uniqueSlug = $"{slug}-{counter}";
             counter++;

@@ -2,7 +2,7 @@
 using Application.Features.ProductVariantAttributeDefinition.Commands.UpdateProductVariantAttributeDefinition;
 using Application.Features.ProductVariantAttributeDefinition.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Catalog.Attributes;
 
 namespace Application.Common.Mappings;
 

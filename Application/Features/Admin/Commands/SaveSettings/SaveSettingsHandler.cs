@@ -2,6 +2,7 @@
 using Application.Common.Interfaces.Repositories;
 using Application.Features.Admin.Commands.SaveSettings;
 using Domain.Entities;
+using Domain.Entities.Configuration;
 using MediatR;
 
 public class SaveSettingsHandler : IRequestHandler<SaveSettingsCommand, bool>

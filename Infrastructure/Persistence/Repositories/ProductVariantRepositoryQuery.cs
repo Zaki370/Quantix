@@ -1,5 +1,5 @@
 ﻿using Application.Common.Interfaces.Repositories;
-using Domain.Entities;
+using Domain.Entities.Catalog;
 using Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,6 +14,11 @@ public class ProductVariantRepositoryQuery
         : base(context)
     {
         _context = context;
+    }
+
+    public Task<bool> ExistsByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        throw new NotImplementedException();
     }
 
     public async Task<bool> SkuExistsAsync(string sku, CancellationToken cancellationToken = default)

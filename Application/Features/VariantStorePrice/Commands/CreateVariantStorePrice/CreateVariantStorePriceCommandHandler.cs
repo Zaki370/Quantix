@@ -41,7 +41,7 @@ public sealed class CreateVariantStorePriceCommandHandler
         if (exists)
             throw new ValidationException(ErrorCode.VARIANTSTOREPRICE_ALREADY_EXISTS);
 
-        var entity = _mapper.Map<Domain.Entities.VariantStorePrice>(request);
+        var entity = _mapper.Map<Domain.Entities.Stores.VariantStorePrice>(request);
 
         await _commandRepo.AddAsync(entity, cancellationToken);
         await _uow.SaveChangesAsync(cancellationToken);

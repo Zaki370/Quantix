@@ -13,60 +13,63 @@ public class UpdateCategoryCommandHandler
 {
     private readonly ICategoryRepositoryCommand _repo;
     private readonly ICategoryRepositoryQuery _query;
+    private readonly ITranslationService _translationService;
     private readonly IUnitOfWork _uow;
     private readonly IMapper _mapper;
 
     public UpdateCategoryCommandHandler(
         ICategoryRepositoryCommand repo,
         ICategoryRepositoryQuery query,
+        ITranslationService translationService,
         IUnitOfWork uow,
         IMapper mapper)
     {
         _repo = repo;
         _query = query;
+        _translationService = translationService;
         _uow = uow;
         _mapper = mapper;
     }
 
     public async Task<CategoryResponseDto> Handle(
-        UpdateCategoryCommand request,
-        CancellationToken cancellationToken)
+    UpdateCategoryCommand request,
+    CancellationToken cancellationToken)
     {
-        var category = await _query.GetByIdAsync(request.Id, cancellationToken)
+        // 1) Category inkl. Translation laden
+        var category = await _query.GetByIdWithTranslationAsync(request.Id, request.Language, cancellationToken)
             ?? throw new NotFoundException(ErrorCode.CATEGORY_NOT_FOUND);
 
-        // Name-Kollision prüfen
-        if (await _query.ExistsByNameAsync(request.Name, cancellationToken))
-            throw new ConflictException(
+        // 2) Prüfen ob Name in dieser Sprache bereits existiert
+        if (await _query.ExistsByNameAsync(
+            request.Name,
+            request.Language,
+            cancellationToken,
+            request.Id))
+        {
+            throw new ValidationException(
                 ErrorCode.CATEGORY_NAME_ALREADY_EXISTS,
                 $"Kategorie mit Namen '{request.Name}' existiert bereits.");
+        }
 
-        // Category aktualisieren
-        _mapper.Map(request, category);
+        // 3) Meta-Daten aktualisieren
         category.UpdatedAt = DateTime.UtcNow;
 
-        // Translation holen oder neu erstellen
-        var translation = category.Translations
-            .FirstOrDefault(t => t.Language == request.Language);
+        // 4) Translation holen oder neu anlegen
+        var translation = _translationService
+            .GetOrCreate(category.Translations, request.Language);
 
-        if (translation == null)
-        {
-            translation = _mapper.Map<CategoryTranslation>(request);
-            translation.CategoryId = category.Id;
-            category.Translations.Add(translation);
-        }
-        else
-        {
-            _mapper.Map(request, translation);
-        }
+        // 5) Request in Translation mappen
+        _mapper.Map(request, translation);
 
-        _repo.Update(category);
+        // 6) Validieren
+        var errors = translation.Validate();
+        if (errors.Any())
+            throw new ValidationException(errors[0], request.Language.ToString());
+
+        // 7) Änderungen speichern
         await _uow.SaveChangesAsync(cancellationToken);
 
-        // Rückgabe über AutoMapper + Sprache
-        return _mapper.Map<CategoryResponseDto>(category, opt =>
-        {
-            opt.Items["lang"] = request.Language;
-        });
+        // 8) DTO zurückgeben
+        return _mapper.Map<CategoryResponseDto>(category);
     }
 }

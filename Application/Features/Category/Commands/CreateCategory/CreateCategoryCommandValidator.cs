@@ -29,5 +29,19 @@ public class CreateCategoryCommandValidator : AbstractValidator<CreateCategoryCo
         RuleFor(x => x.MetaDescription)
             .MaximumLength(500)
                 .WithErrorCode(ErrorCode.CATEGORY_METADESCRIPTION_LENGTH_INVALID.Code());
+
+        RuleFor(x => x.Icon)
+            .MaximumLength(100)
+                .WithErrorCode(ErrorCode.CATEGORY_ICON_LENGTH_INVALID.Code())
+            .When(x => !string.IsNullOrWhiteSpace(x.Icon));
+
+        RuleFor(x => x.Color)
+            .MaximumLength(20)
+                .WithErrorCode(ErrorCode.CATEGORY_COLOR_LENGTH_INVALID.Code())
+            .When(x => !string.IsNullOrWhiteSpace(x.Color));
+
+        RuleFor(x => x.DisplayOrder)
+            .GreaterThanOrEqualTo(0)
+                .WithErrorCode(ErrorCode.CATEGORY_DISPLAYORDER_INVALID.Code());
     }
 }

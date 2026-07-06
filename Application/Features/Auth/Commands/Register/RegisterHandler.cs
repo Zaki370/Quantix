@@ -2,7 +2,7 @@
 using Application.Common.Interfaces.Repositories;
 using Application.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Identity;
 using Domain.Enums;
 using MediatR;
 

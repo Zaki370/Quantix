@@ -3,7 +3,7 @@ using Application.Common.Interfaces;
 using Application.Common.Interfaces.Repositories;
 using Application.Features.Tag.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Catalog;
 using Domain.Enums;
 using MediatR;
 

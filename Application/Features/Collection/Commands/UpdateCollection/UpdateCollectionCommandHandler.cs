@@ -3,7 +3,7 @@ using Application.Common.Interfaces;
 using Application.Common.Interfaces.Repositories;
 using Application.Features.Collection.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Catalog;
 using Domain.Enums;
 using MediatR;
 
@@ -33,18 +33,18 @@ public class UpdateCollectionCommandHandler
         UpdateCollectionCommand request,
         CancellationToken cancellationToken)
     {
-        // LOAD
-        var entity = await _query.GetByIdAsync(request.Id, cancellationToken)
+        // 1) Laden inkl. Translation
+        var entity = await _query.GetByIdWithTranslationAsync(request.Id, request.Language, cancellationToken)
             ?? throw new NotFoundException(
                 ErrorCode.COLLECTION_NOT_FOUND,
                 $"Kollektion mit ID '{request.Id}' wurde nicht gefunden."
             );
 
-        // BASE UPDATE (AutoMapper)
+        // 2) Basisdaten aktualisieren
         _mapper.Map(request, entity);
         entity.UpdatedAt = DateTime.UtcNow;
 
-        // TRANSLATION UPSERT
+        // 3) Translation upsert
         var translation = entity.Translations
             .FirstOrDefault(t => t.Language == request.Language);
 
@@ -59,14 +59,11 @@ public class UpdateCollectionCommandHandler
             _mapper.Map(request, translation);
         }
 
-        // SAVE
+        // 4) Speichern & committen
         _command.Update(entity);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        // RESPONSE (mit Fallback)
-        return _mapper.Map<CollectionResponseDto>(entity, opt =>
-        {
-            opt.Items["lang"] = request.Language;
-        });
+        // 5) Response mit Language-Fallback
+        return _mapper.Map<CollectionResponseDto>(entity);
     }
 }

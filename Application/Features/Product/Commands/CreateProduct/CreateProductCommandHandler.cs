@@ -24,16 +24,31 @@ public class CreateProductCommandHandler
     }
 
     public async Task<ProductResponseDto> Handle(
-        CreateProductCommand request,
-        CancellationToken cancellationToken)
+    CreateProductCommand request,
+    CancellationToken cancellationToken)
     {
-        var product = _mapper.Map<Domain.Entities.Product>(request);
+        var product = new Domain.Entities.Catalog.Product
+        {
+            Id = Guid.NewGuid(),
+            CategoryId = request.CategoryId,
+            SubCategoryId = request.SubCategoryId,
+            BrandId = request.BrandId,
+
+            TaricCode = request.TaricCode,
+            CustomsTariffNumber = request.CustomsTariffNumber,
+            CountryOfOrigin = request.CountryOfOrigin,
+
+            Slug = request.Slug,
+
+            IsActive = request.IsActive,
+            IsPublished = false,
+
+            CreatedAt = DateTime.UtcNow
+        };
 
         await _command.AddAsync(product, cancellationToken);
         await _uow.SaveChangesAsync(cancellationToken);
-        return _mapper.Map<ProductResponseDto>(product, opt =>
-        {
-            opt.Items["lang"] = request.Language;
-        });
+
+        return _mapper.Map<ProductResponseDto>(product);
     }
 }

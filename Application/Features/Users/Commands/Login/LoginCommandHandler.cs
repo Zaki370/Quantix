@@ -5,7 +5,7 @@ using Application.Common.Responses;
 using Application.Features.Auth.Helpers;
 using Application.Features.Users.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Identity;
 using Domain.Entities.Settings.user;
 using Domain.Enums;
 using MediatR;
@@ -74,7 +74,7 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, AppResponse<Log
             var hasRealAdmin = await _userQuery.ExistsRealAdminWithMfaAsync(cancellationToken);
 
             var accessTokenIsSeed = string.Empty;
-            Domain.Entities.RefreshToken refreshTokenIsSeed = default!;
+            Domain.Entities.Identity.RefreshToken refreshTokenIsSeed = default!;
             // Seed-Admin
             if (user.IsSeed == true)
             {

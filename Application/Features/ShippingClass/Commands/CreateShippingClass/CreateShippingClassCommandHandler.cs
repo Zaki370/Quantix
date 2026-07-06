@@ -3,7 +3,7 @@ using Application.Common.Interfaces;
 using Application.Common.Interfaces.Repositories;
 using Application.Features.ShippingClass.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Classification;
 using Domain.Enums;
 using MediatR;
 
@@ -40,7 +40,7 @@ public class CreateShippingClassCommandHandler
                 $"Eine Versandklasse mit dem Namen '{request.Name}' existiert bereits.");
 
         // CREATE ENTITY
-        var entity = _mapper.Map<Domain.Entities.ShippingClass>(request);
+        var entity = _mapper.Map<Domain.Entities.Classification.ShippingClass>(request);
 
         // CREATE TRANSLATION
         var translation = _mapper.Map<ShippingClassTranslation>(request);

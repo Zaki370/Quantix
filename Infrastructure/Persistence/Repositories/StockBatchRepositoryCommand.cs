@@ -1,5 +1,5 @@
 ﻿using Application.Common.Interfaces.Repositories;
-using Domain.Entities;
+using Domain.Entities.Inventory;
 using Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 

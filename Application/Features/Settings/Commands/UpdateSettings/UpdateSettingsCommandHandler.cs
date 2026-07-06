@@ -1,6 +1,7 @@
 ﻿using Application.Common.Interfaces;
 using Application.Common.Interfaces.Repositories;
 using Domain.Entities;
+using Domain.Entities.Configuration;
 using MediatR;
 
 namespace Application.Features.Settings.Commands.UpdateSettings;

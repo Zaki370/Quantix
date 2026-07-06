@@ -20,17 +20,13 @@ public class GetAllCategoriesQueryHandler
     }
 
     public async Task<IReadOnlyList<CategoryResponseDto>> Handle(
-        GetAllCategoriesQuery request,
-        CancellationToken cancellationToken)
+    GetAllCategoriesQuery request,
+    CancellationToken cancellationToken)
     {
-        var list = await _repo.GetAllAsync(cancellationToken);
+        var categories = await _repo.GetAllWithTranslationAsync(
+            request.Language,
+            cancellationToken);
 
-        return list
-            .Select(category =>
-                _mapper.Map<CategoryResponseDto>(category, opt =>
-                {
-                    opt.Items["lang"] = request.Language;
-                }))
-            .ToList();
+        return _mapper.Map<IReadOnlyList<CategoryResponseDto>>(categories);
     }
 }

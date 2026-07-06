@@ -1,4 +1,4 @@
-﻿using Domain.Entities;
+﻿using Domain.Entities.Catalog;
 
 namespace Application.Common.Interfaces.Repositories;
 
@@ -7,5 +7,6 @@ namespace Application.Common.Interfaces.Repositories;
 /// </summary>
 public interface IProductVariantRepositoryQuery : IGenericRepositoryQuery<ProductVariant>
 {
+    Task<bool> ExistsByIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<bool> SkuExistsAsync(string sku, CancellationToken cancellationToken = default);
 }

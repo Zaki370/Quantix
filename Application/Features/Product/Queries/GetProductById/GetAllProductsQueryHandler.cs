@@ -20,10 +20,10 @@ public class GetAllProductsQueryHandler
     }
 
     public async Task<List<ProductResponseDto>> Handle(
-        GetAllProductsQuery request,
-        CancellationToken cancellationToken)
+    GetAllProductsQuery request,
+    CancellationToken cancellationToken)
     {
-        var products = await _query.GetAllAsync(cancellationToken);
+        var products = await _query.GetAllAsync(cancellationToken); 
 
         return products
             .Select(p => _mapper.Map<ProductResponseDto>(p, opt =>

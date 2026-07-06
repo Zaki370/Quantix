@@ -1,4 +1,4 @@
-﻿using Domain.Entities;
+﻿using Domain.Entities.Customers;
 using Domain.Enums;
 
 namespace Application.Common.Interfaces.Repositories;

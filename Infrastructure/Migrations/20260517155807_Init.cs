@@ -1934,12 +1934,12 @@ namespace Infrastructure.Migrations
             migrationBuilder.CreateIndex(
                 name: "IX_StockBatches_StockId",
                 table: "StockBatches",
-                column: "StockId");
+                column: "VariantStockId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_StockBatches_StockId_BatchNumber",
                 table: "StockBatches",
-                columns: new[] { "StockId", "BatchNumber" },
+                columns: new[] { "VariantStockId", "BatchNumber" },
                 unique: true);
 
             migrationBuilder.CreateIndex(

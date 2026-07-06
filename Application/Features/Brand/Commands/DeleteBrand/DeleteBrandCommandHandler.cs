@@ -8,27 +8,27 @@ namespace Application.Features.Brand.Commands.DeleteBrand;
 
 public class DeleteBrandCommandHandler : IRequestHandler<DeleteBrandCommand, bool>
 {
-    private readonly IBrandRepositoryCommand _brandCommand;
-    private readonly IBrandRepositoryQuery _brandQuery;
+    private readonly IBrandRepositoryCommand _command;
+    private readonly IBrandRepositoryQuery _query;
     private readonly IUnitOfWork _unitOfWork;
 
     public DeleteBrandCommandHandler(
-        IBrandRepositoryCommand brandCommand,
-        IBrandRepositoryQuery brandQuery,
+        IBrandRepositoryCommand command,
+        IBrandRepositoryQuery query,
         IUnitOfWork unitOfWork)
     {
-        _brandCommand = brandCommand;
-        _brandQuery = brandQuery;
+        _command = command;
+        _query = query;
         _unitOfWork = unitOfWork;
     }
-
+    
     public async Task<bool> Handle(DeleteBrandCommand request, CancellationToken cancellationToken)
     {
-        var brand = await _brandQuery.GetByIdAsync(request.Id, cancellationToken)
+        var brand = await _query.GetByIdAsync(request.Id, cancellationToken)
             ?? throw new NotFoundException(ErrorCode.BRAND_NOT_FOUND,
            $"Marke mit ID '{request.Id}' wurde nicht gefunden.");
 
-        _brandCommand.Delete(brand);
+        _command.Delete(brand);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         return true;

@@ -3,7 +3,7 @@ using Application.Common.Interfaces;
 using Application.Common.Interfaces.Repositories;
 using Application.Features.TaxClass.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Classification;
 using Domain.Enums;
 using MediatR;
 
@@ -44,9 +44,8 @@ public class UpdateTaxClassCommandHandler
         entity.UpdatedAt = DateTime.UtcNow;
 
         // TRANSLATION UPSERT
-        var lang = request.Language.ToString();
         var translation = entity.Translations
-            .FirstOrDefault(t => t.Language == lang);
+            .FirstOrDefault(t => t.Language == request.Language);
 
         if (translation == null)
         {

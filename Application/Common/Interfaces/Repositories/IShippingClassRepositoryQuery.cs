@@ -1,4 +1,4 @@
-using Domain.Entities;
+using Domain.Entities.Classification;
 
 namespace Application.Common.Interfaces.Repositories;
 

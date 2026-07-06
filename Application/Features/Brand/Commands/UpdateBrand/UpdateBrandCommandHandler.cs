@@ -13,61 +13,70 @@ public class UpdateBrandCommandHandler
 {
     private readonly IBrandRepositoryCommand _repo;
     private readonly IBrandRepositoryQuery _query;
+    private readonly ITranslationService _translationService;
     private readonly IUnitOfWork _uow;
     private readonly IMapper _mapper;
 
     public UpdateBrandCommandHandler(
         IBrandRepositoryCommand repo,
         IBrandRepositoryQuery query,
+        ITranslationService translationService,
         IUnitOfWork uow,
         IMapper mapper)
     {
         _repo = repo;
         _query = query;
+        _translationService = translationService;
         _uow = uow;
         _mapper = mapper;
     }
 
     public async Task<BrandResponseDto> Handle(
-        UpdateBrandCommand request,
-        CancellationToken cancellationToken)
+    UpdateBrandCommand request,
+    CancellationToken cancellationToken)
     {
-        var brand = await _query.GetByIdAsync(request.Id, cancellationToken)
+        // 1) Brand inkl. Translation für die gewünschte Sprache laden
+        var brand = await _query.GetByIdWithTranslationAsync(
+            request.Id, 
+            request.Language, 
+            cancellationToken)
             ?? throw new NotFoundException(
                 ErrorCode.BRAND_NOT_FOUND,
                 $"Brand mit ID '{request.Id}' wurde nicht gefunden.");
 
-        // Name-Kollision prüfen
-        if (await _query.ExistsByNameAsync(request.Name, cancellationToken))
-            throw new ConflictException(
+        // 2) Prüfen, ob der Name in dieser Sprache bereits existiert
+        if (await _query.ExistsByNameAsync(
+            request.Name,
+            request.Language,
+            cancellationToken,
+            request.Id))
+        {
+            throw new ValidationException(
                 ErrorCode.BRAND_NAME_ALREADY_EXISTS,
                 $"Brand mit Namen '{request.Name}' existiert bereits.");
+        }
 
-        // Brand aktualisieren
-        _mapper.Map(request, brand);
+        // 3) Meta-Daten aktualisieren
+        brand.Logo = request.Logo;
+        brand.IsActive = request.IsActive;
         brand.UpdatedAt = DateTime.UtcNow;
 
-        // Translation holen oder neu erstellen
-        var translation = brand.Translations
-            .FirstOrDefault(t => t.Language == request.Language);
+        // 4) Translation holen oder neu anlegen
+        var translation = _translationService
+            .GetOrCreate(brand.Translations, request.Language);
 
-        if (translation == null)
-        {
-            translation = _mapper.Map<BrandTranslation>(request);
-            translation.BrandId = brand.Id;
-            brand.Translations.Add(translation);
-        }
-        else
-        {
-            _mapper.Map(request, translation);
-        }
+        // 5) Request-Daten in die Translation mappen
+        _mapper.Map(request, translation);
 
-        _repo.Update(brand, cancellationToken);
+        // 6) Translation validieren
+        var errors = translation.Validate();
+        if (errors.Any())
+            throw new ValidationException(errors[0], request.Language.ToString());
+
+        // 7) Änderungen speichern
         await _uow.SaveChangesAsync(cancellationToken);
 
-        return _mapper.Map<BrandResponseDto>(brand, opt =>
-        {
-            opt.Items["lang"] = request.Language;
-        });
+        // 8) DTO zurückgeben
+        return _mapper.Map<BrandResponseDto>(brand);
     }
 }

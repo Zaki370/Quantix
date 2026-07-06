@@ -2,7 +2,7 @@
 using Domain.Enums;
 using MediatR;
 
-namespace Application.Features.Product.Queries.GettAllProduct;
+namespace Application.Features.Product.Queries.GetProductById;
 
 public class GetProductByIdQuery : IRequest<ProductResponseDto>
 {

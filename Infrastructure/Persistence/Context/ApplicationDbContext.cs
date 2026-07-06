@@ -1,5 +1,16 @@
-﻿using Domain.Entities;
+﻿using Domain.Entities.Catalog;
+using Domain.Entities.Catalog.Attributes;
+using Domain.Entities.Classification;
+using Domain.Entities.Configuration;
+using Domain.Entities.Customers;
+using Domain.Entities.Electronic;
 using Domain.Entities.Identity;
+using Domain.Entities.Industrial;
+using Domain.Entities.Inventory;
+using Domain.Entities.Medical;
+using Domain.Entities.Safety;
+using Domain.Entities.Sales;
+using Domain.Entities.Stores;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using System.Text.Json;
@@ -72,7 +83,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<Unit> Units => Set<Unit>();
     public DbSet<UnitTranslation> UnitTranslations => Set<UnitTranslation>();
     public DbSet<User> Users => Set<User>();
-    public DbSet<VariantImage> VariantImages => Set<VariantImage>();
+    public DbSet<ProductVariantImage> VariantImages => Set<ProductVariantImage>();
     public DbSet<VariantStock> VariantStocks => Set<VariantStock>();
     public DbSet<VariantStorePrice> VariantStorePrices => Set<VariantStorePrice>();
     public DbSet<VariantTierPrice> VariantTierPrices => Set<VariantTierPrice>();
@@ -86,6 +97,44 @@ public class ApplicationDbContext : DbContext
     public DbSet<UserPermission> UserPermissions { get; set; } = null!;
 
 
+
+
+
+    // TODO: Configuration hinzufügen
+    public DbSet<ProductElectronicCompatibility> ProductElectronicCompatibilities => Set<ProductElectronicCompatibility>();
+    public DbSet<ProductElectronicComponent> ProductElectronicComponents => Set<ProductElectronicComponent>();
+    public DbSet<ProductElectronicSpecification> ProductElectronicSpecifications => Set<ProductElectronicSpecification>();
+    public DbSet<ProductElectronicSpecificationGroup> ProductElectronicSpecificationGroups => Set<ProductElectronicSpecificationGroup>();
+
+    public DbSet<ProductIndustrialBillOfMaterials> ProductIndustrialBillOfMaterials => Set<ProductIndustrialBillOfMaterials>();
+    public DbSet<ProductIndustrialCertificate> ProductIndustrialCertificates => Set<ProductIndustrialCertificate>();
+
+    public DbSet<ProductMedicalActiveIngredient> ProductMedicalActiveIngredients => Set<ProductMedicalActiveIngredient>();
+    public DbSet<ProductMedicalApproval> ProductMedicalApprovals => Set<ProductMedicalApproval>();
+    public DbSet<ProductMedicalBatch> ProductMedicalBatches => Set<ProductMedicalBatch>();
+    public DbSet<ProductMedicalContraindication> ProductMedicalContraindications => Set<ProductMedicalContraindication>();
+    public DbSet<ProductMedicalDosageForm> ProductMedicalDosageForms => Set<ProductMedicalDosageForm>();
+    public DbSet<ProductMedicalDosageInstruction> ProductMedicalDosageInstructions => Set<ProductMedicalDosageInstruction>();
+    public DbSet<ProductMedicalExpiry> ProductMedicalExpiries => Set<ProductMedicalExpiry>();
+    public DbSet<ProductMedicalIndication> ProductMedicalIndications => Set<ProductMedicalIndication>();
+    public DbSet<ProductMedicalInteraction> ProductMedicalInteractions => Set<ProductMedicalInteraction>();
+    public DbSet<ProductMedicalSideEffect> ProductMedicalSideEffects => Set<ProductMedicalSideEffect>();
+    public DbSet<ProductMedicalStorageInstruction> ProductMedicalStorageInstructions => Set<ProductMedicalStorageInstruction>();
+    public DbSet<ProductMedicalStrength> ProductMedicalStrengths => Set<ProductMedicalStrength>();
+    public DbSet<ProductMedicalWarning> ProductMedicalWarnings => Set<ProductMedicalWarning>();
+
+    public DbSet<ProductReview> ProductReviews => Set<ProductReview>();
+    public DbSet<ProductReviewImage> ProductReviewImages => Set<ProductReviewImage>();
+
+    public DbSet<StockMovement> StockMovements => Set<StockMovement>();
+    public DbSet<VariantStockMovement> VariantStockMovements => Set<VariantStockMovement>();
+
+    public DbSet<ProductSeo> ProductSeos => Set<ProductSeo>();
+    public DbSet<ProductSeoTranslation> ProductSeoTranslations => Set<ProductSeoTranslation>();
+
+    public DbSet<WishlistItem> WishlistItems => Set<WishlistItem>();
+
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -97,12 +146,12 @@ public class ApplicationDbContext : DbContext
         );
 
         // Product JSON Felder
-        modelBuilder.Entity<Product>()
+        modelBuilder.Entity<ProductVariant>()
             .Property(p => p.GalleryImageUrls)
             .HasConversion(stringListConverter)
             .HasColumnType("jsonb");
 
-        modelBuilder.Entity<Product>()
+        modelBuilder.Entity<ProductVariant>()
             .Property(p => p.VideoUrls)
             .HasConversion(stringListConverter)
             .HasColumnType("jsonb");

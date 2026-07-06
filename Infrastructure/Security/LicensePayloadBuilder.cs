@@ -1,4 +1,4 @@
-﻿using Domain.Entities;
+﻿using Domain.Entities.Licensing;
 using System.Text.Json;
 
 namespace Infrastructure.Security;

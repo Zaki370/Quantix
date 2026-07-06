@@ -14,20 +14,14 @@ using Application.Features.Users.Dtos;
 using Application.Features.Users.Queries.GetCurrentUser;
 using Application.Features.Users.Queries.GetInfoByToken;
 using Application.Features.Users.Queries.VerifyMfa;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers.v2;
 
 [Authorize]
-[ApiController]
-[Route("api/v2/auth")]
-public class AuthController : ControllerBase
-{
-    private ISender? _mediator;
-    protected ISender Mediator => _mediator ??= HttpContext.RequestServices.GetRequiredService<ISender>();
-
+public class AuthController : BaseApiController
+{    
     [AllowAnonymous]
     [HttpPost("login")]
     public async Task<ActionResult<object>> Login(LoginCommand command)
@@ -107,8 +101,7 @@ public class AuthController : ControllerBase
         var result = await Mediator.Send(command);
         return Ok(result.ToApiResponse());
     }
-
-
+    
     [HttpPost("mfa/disable")]
     public async Task<IActionResult> DisableMfa()
     {

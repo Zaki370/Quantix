@@ -53,7 +53,7 @@ public class AddPhoneNumberCommandHandler : IRequestHandler<AddPhoneNumberComman
         }
 
         // 3. create entity
-        var phone = new Domain.Entities.PhoneNumber
+        var phone = new Domain.Entities.Customers.PhoneNumber
         {
             Id = Guid.NewGuid(),
             OwnerId = request.CurrentUserId,

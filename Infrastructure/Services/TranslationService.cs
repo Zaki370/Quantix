@@ -1,14 +1,19 @@
-﻿using System.Text.Json;
-using Application.Common.Interfaces;
+﻿using Application.Common.Interfaces;
+using AutoMapper;
+using Domain.Enums;
+using Domain.Interfaces;
+using System.Text.Json;
 
 namespace Infrastructure.Services;
 
 public class TranslationService : ITranslationService
 {
     private readonly Dictionary<string, Dictionary<string, string>> _translations;
+    private readonly IMapper _mapper;
 
-    public TranslationService()
+    public TranslationService(IMapper mapper)
     {
+        _mapper = mapper;
         _translations = new Dictionary<string, Dictionary<string, string>>();
         LoadTranslations();
     }
@@ -80,5 +85,25 @@ public class TranslationService : ITranslationService
         ";
 
         return body;
+    }
+
+    public TTranslation GetOrCreate<TTranslation>(
+        ICollection<TTranslation> translations,
+        Language language)
+        where TTranslation : ITranslatable, new()
+    {
+        var existing = translations.FirstOrDefault(x => x.Language == language);
+
+        if (existing != null)
+            return existing;
+
+        var created = new TTranslation
+        {
+            Language = language
+        };
+
+        translations.Add(created);
+
+        return created;
     }
 }

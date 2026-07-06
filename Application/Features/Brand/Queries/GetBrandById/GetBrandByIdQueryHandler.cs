@@ -25,15 +25,12 @@ public class GetBrandByIdQueryHandler
         GetBrandByIdQuery request,
         CancellationToken cancellationToken)
     {
-        var brand = await _brandQuery.GetByIdAsync(request.Id, cancellationToken)
+        var brand = await _brandQuery.GetByIdWithTranslationAsync(request.Id, request.Language, cancellationToken)
             ?? throw new NotFoundException(
                 ErrorCode.BRAND_NOT_FOUND,
                 $"Marke mit ID '{request.Id}' wurde nicht gefunden."
             );
 
-        return _mapper.Map<BrandResponseDto>(brand, opt =>
-        {
-            opt.Items["lang"] = request.Language;
-        });
+        return _mapper.Map<BrandResponseDto>(brand);
     }
 }

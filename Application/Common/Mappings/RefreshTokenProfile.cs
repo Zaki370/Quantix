@@ -1,6 +1,6 @@
 ﻿using Application.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Identity;
 
 namespace Application.Common.Mappings;
 

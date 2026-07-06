@@ -15,20 +15,11 @@ public class UpdateProductCommand : IRequest<ProductResponseDto>
     public string? CustomsTariffNumber { get; set; }
     public string? CountryOfOrigin { get; set; }
 
-    public int VatRate { get; set; }
-    public bool IsVatExempt { get; set; }
-
     public string Slug { get; set; } = string.Empty;
 
     public bool IsActive { get; set; }
-    public bool IsNew { get; set; }
-    public bool IsBestseller { get; set; }
-    public DateTime? AvailableFrom { get; set; }
-    public DateTime? AvailableUntil { get; set; }
 
     public Guid? BrandId { get; set; }
-    public Guid? ShippingClassId { get; set; }
-    public Guid? TaxClassId { get; set; }
 
     public Language Language { get; set; }
 }

@@ -28,7 +28,7 @@ public sealed class CreateVariantTierPriceCommandHandler
         CreateVariantTierPriceCommand request,
         CancellationToken cancellationToken)
     {
-        var entity = _mapper.Map<Domain.Entities.VariantTierPrice>(request);
+        var entity = _mapper.Map<Domain.Entities.Stores.VariantTierPrice>(request);
 
         await _command.AddAsync(entity, cancellationToken);
         await _uow.SaveChangesAsync(cancellationToken);

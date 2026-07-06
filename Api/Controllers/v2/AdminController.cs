@@ -11,21 +11,14 @@ using Application.Features.Users.Commands.UpdateUserByAdmin;
 using Application.Features.Users.Dtos;
 using Application.Features.Users.Queries.GetUserByIdByAdmin;
 using Application.Features.Users.Queries.GetUserPermissions;
-using Domain.Entities;
+using Domain.Entities.Identity;
 using Domain.Enums;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers.v2;
 
-[ApiController]
-[Route("api/v2/admin")]
-public class AdminController : ControllerBase
-{
-    private ISender? _mediator;
-
-    protected ISender Mediator => _mediator ??= HttpContext.RequestServices.GetRequiredService<ISender>();
-
+public class AdminController : BaseApiController
+{    
     [HasPermission(Permission.ViewUsers)]
     [HttpGet("users")]
     public async Task<IActionResult> GetAllUsers(

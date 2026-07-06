@@ -1,18 +1,12 @@
 ﻿using Api.Extensions;
 using Application.Features.LicenseCheck.Dtos;
 using Application.Features.LicenseCheck.Queries;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers.v2;
 
-[ApiController]
-[Route("api/v2/license")]
-public class LicenseController : ControllerBase
-{
-    private ISender? _mediator;
-    protected ISender Mediator => _mediator ??= HttpContext.RequestServices.GetRequiredService<ISender>();
-
+public class LicenseController : BaseApiController
+{    
     public LicenseController()
     {
     }

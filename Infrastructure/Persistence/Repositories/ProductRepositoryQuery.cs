@@ -1,5 +1,5 @@
 ﻿using Application.Common.Interfaces.Repositories;
-using Domain.Entities;
+using Domain.Entities.Catalog;
 using Infrastructure.Persistence.Context;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,10 +13,10 @@ public class ProductRepositoryQuery
     {
     }
 
-    public async Task<bool> SlugExistsAsync(string slug, Guid storeId, CancellationToken cancellationToken = default)
+    public async Task<bool> SlugExistsAsync(string slug, CancellationToken cancellationToken = default)
     {
         return await _context.ProductStores
-            .AnyAsync(ps => ps.Slug == slug && ps.StoreId == storeId, cancellationToken);
+            .AnyAsync(ps => ps.Slug == slug, cancellationToken);
     }
 
     public async Task<Product?> GetProductWithAllDataAsync(Guid id, CancellationToken cancellationToken)
@@ -49,5 +49,11 @@ public class ProductRepositoryQuery
         //        p.Name.ToLower() == name.ToLower() &&
         //        p.ProductStores.Any(s => s.StoreId == storeId));
         throw new NotImplementedException(nameof(ProductExistsAsync));
+    }
+
+    public async Task<bool> ExistsByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        return await _context.Products
+           .AnyAsync(p => p.Id == id, cancellationToken);
     }
 }

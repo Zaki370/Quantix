@@ -3,7 +3,5 @@
 public interface ISlugService
 {
     Task<string> GenerateUniqueSlugAsync(
-        string baseText,
-        Guid storeId,
-        CancellationToken cancellationToken = default);
+        string baseText, CancellationToken cancellationToken = default);
 }

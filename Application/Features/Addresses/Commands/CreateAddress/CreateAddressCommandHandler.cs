@@ -2,7 +2,7 @@
 using Application.Common.Interfaces.Repositories;
 using Application.Features.Addresses.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Customers;
 using MediatR;
 
 namespace Application.Features.Addresses.Commands.CreateAddress;

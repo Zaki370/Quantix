@@ -8,7 +8,7 @@ using Application.Features.Users.Commands.SetUserStatusByAdmin;
 using Application.Features.Users.Commands.UpdateUserByAdmin;
 using Application.Features.Users.Dtos;
 using Application.Features.Users.Queries.GetUserByIdByAdmin;
-using Domain.Entities;
+using Domain.Entities.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

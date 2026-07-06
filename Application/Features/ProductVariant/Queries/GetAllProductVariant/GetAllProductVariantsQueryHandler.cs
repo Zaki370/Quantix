@@ -20,16 +20,13 @@ public class GetAllProductVariantsQueryHandler
     }
 
     public async Task<List<ProductVariantResponseDto>> Handle(
-        GetAllProductVariantsQuery request,
-        CancellationToken cancellationToken)
+    GetAllProductVariantsQuery request,
+    CancellationToken cancellationToken)
     {
         var variants = await _query.GetAllAsync(cancellationToken);
 
         return variants
-            .Select(v => _mapper.Map<ProductVariantResponseDto>(v, opt =>
-            {
-                opt.Items["lang"] = request.Language;
-            }))
+            .Select(v => _mapper.Map<ProductVariantResponseDto>(v))
             .ToList();
     }
 }

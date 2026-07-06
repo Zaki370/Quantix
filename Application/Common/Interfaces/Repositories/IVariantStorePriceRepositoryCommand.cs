@@ -1,4 +1,4 @@
-﻿using Domain.Entities;
+﻿using Domain.Entities.Stores;
 
 namespace Application.Common.Interfaces.Repositories;
 

@@ -4,7 +4,7 @@ using Application.Common.Interfaces.Repositories;
 using Application.Features.VariantImage.Commands.CreateVariantImage;
 using Application.Features.VariantImage.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Catalog;
 using Domain.Enums;
 using MediatR;
 
@@ -37,8 +37,8 @@ public sealed class CreateVariantImageCommandHandler
         if (exists == null)
             throw new NotFoundException(ErrorCode.VARIANTIMAGE_NOT_FOUND);
 
-        // Mapping → erzeugt VariantImage-Entity
-        var entity = _mapper.Map<Domain.Entities.VariantImage>(request);
+        // Mapping → erzeugt ProductVariantImage-Entity
+        var entity = _mapper.Map<ProductVariantImage>(request);
         entity.Id = Guid.NewGuid(); // neue Bild-ID
 
         await _command.AddAsync(entity, cancellationToken);

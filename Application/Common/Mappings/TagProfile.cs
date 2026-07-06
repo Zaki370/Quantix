@@ -2,7 +2,7 @@
 using Application.Features.Tag.Commands.UpdateTag;
 using Application.Features.Tag.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Catalog;
 using Domain.Enums;
 
 namespace Application.Common.Mappings;

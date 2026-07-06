@@ -1,5 +1,5 @@
 ﻿using Application.Dtos;
-using Domain.Entities;
+using Domain.Entities.Inventory;
 
 namespace Application.Common.Interfaces.Repositories;
 
@@ -9,7 +9,7 @@ namespace Application.Common.Interfaces.Repositories;
 public interface IWarehouseRepositoryQuery : IGenericRepositoryQuery<Warehouse>
 {
     /// <summary>
-    /// Holt Warehouse mit Stock-Informationen
+    /// Holt Warehouse mit VariantStock-Informationen
     /// </summary>
     Task<Warehouse?> GetByIdWithStocksAsync(Guid id, CancellationToken cancellationToken = default);
 

@@ -2,7 +2,7 @@
 using Application.Features.SubCategory.Commands.UpdateSubCategory;
 using Application.Features.SubCategory.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Classification;
 using Domain.Enums;
 
 namespace Application.Common.Mappings;

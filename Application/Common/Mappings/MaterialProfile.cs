@@ -2,8 +2,7 @@
 using Application.Features.Material.Commands.UpdateMaterial;
 using Application.Features.Material.Dtos;
 using AutoMapper;
-using Domain.Entities;
-using Domain.Enums;
+using Domain.Entities.Classification;
 
 namespace Application.Common.Mappings;
 
@@ -11,70 +10,61 @@ public class MaterialProfile : Profile
 {
     public MaterialProfile()
     {
-        //
-        // Material → MaterialResponseDto (mit Fallback)
-        //
-        CreateMap<Material, MaterialResponseDto>()            
-            .ForMember(dest => dest.Name, opt => opt.MapFrom((src, dest, _, ctx) =>
-            {
-                var lang = (Language)ctx.Items["lang"];
+        // =========================
+        // Material → DTO
+        // =========================
+        CreateMap<Material, MaterialResponseDto>()
+            .ForMember(d => d.Name,
+                o => o.MapFrom(s =>
+                    s.Translation != null
+                        ? s.Translation.Name
+                        : string.Empty))
 
-                var translation = src.Translations
-                    .FirstOrDefault(t => t.Language == lang)
-                    ?? src.Translations.First();
+            .ForMember(d => d.Description,
+                o => o.MapFrom(s =>
+                    s.Translation != null
+                        ? s.Translation.Description
+                        : null));
 
-                return translation.Name;
-            }))
-            .ForMember(dest => dest.Description, opt => opt.MapFrom((src, dest, _, ctx) =>
-            {
-                var lang = (Language)ctx.Items["lang"];
-
-                var translation = src.Translations
-                    .FirstOrDefault(t => t.Language == lang)
-                    ?? src.Translations.First();
-
-                return translation.Description;
-            }));
-
-
-        //
-        // CreateMaterialCommand → Material
-        //
+        // =========================
+        // CreateMaterial → Material
+        // =========================
         CreateMap<CreateMaterialCommand, Material>()
-            .ForMember(dest => dest.Id, opt => opt.Ignore())
-            .ForMember(dest => dest.Translations, opt => opt.Ignore())
-            .ForMember(dest => dest.ProductVariants, opt => opt.Ignore())
-            .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
-            .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore());
+            .ForMember(d => d.Id, o => o.Ignore())
+            .ForMember(d => d.Translations, o => o.Ignore())
+            .ForMember(d => d.ProductVariants, o => o.Ignore())
+            .ForMember(d => d.CreatedAt, o => o.Ignore())
+            .ForMember(d => d.UpdatedAt, o => o.Ignore());
 
-
-        //
-        // CreateMaterialCommand → MaterialTranslation
-        //
+        // =========================
+        // CreateMaterial → Translation
+        // =========================
         CreateMap<CreateMaterialCommand, MaterialTranslation>()
-            .ForMember(dest => dest.Id, opt => opt.Ignore())
-            .ForMember(dest => dest.MaterialId, opt => opt.Ignore())
-            .ForMember(dest => dest.Material, opt => opt.Ignore())
-            .ForMember(dest => dest.Language, opt => opt.MapFrom(src => src.Language));
+            .ForMember(d => d.Id, o => o.Ignore())
+            .ForMember(d => d.MaterialId, o => o.Ignore())
+            .ForMember(d => d.Material, o => o.Ignore())
+            .ForMember(d => d.Language, o => o.MapFrom(s => s.Language))
+            .ForMember(d => d.Name, o => o.MapFrom(s => s.Name))
+            .ForMember(d => d.Description, o => o.MapFrom(s => s.Description));
 
-
-        //
-        // UpdateMaterialCommand → Material
-        //
+        // =========================
+        // UpdateMaterial → Material
+        // =========================
         CreateMap<UpdateMaterialCommand, Material>()
-            .ForMember(dest => dest.Translations, opt => opt.Ignore())
-            .ForMember(dest => dest.ProductVariants, opt => opt.Ignore())
-            .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
-            .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore());
+            .ForMember(d => d.Translations, o => o.Ignore())
+            .ForMember(d => d.ProductVariants, o => o.Ignore())
+            .ForMember(d => d.CreatedAt, o => o.Ignore())
+            .ForMember(d => d.UpdatedAt, o => o.Ignore());
 
-
-        //
-        // UpdateMaterialCommand → MaterialTranslation
-        //
+        // =========================
+        // UpdateMaterial → Translation
+        // =========================
         CreateMap<UpdateMaterialCommand, MaterialTranslation>()
-            .ForMember(dest => dest.Id, opt => opt.Ignore())
-            .ForMember(dest => dest.MaterialId, opt => opt.Ignore())
-            .ForMember(dest => dest.Material, opt => opt.Ignore())
-            .ForMember(dest => dest.Language, opt => opt.MapFrom(src => src.Language));
+            .ForMember(d => d.Id, o => o.Ignore())
+            .ForMember(d => d.MaterialId, o => o.Ignore())
+            .ForMember(d => d.Material, o => o.Ignore())
+            .ForMember(d => d.Language, o => o.MapFrom(s => s.Language))
+            .ForMember(d => d.Name, o => o.MapFrom(s => s.Name))
+            .ForMember(d => d.Description, o => o.MapFrom(s => s.Description));
     }
 }

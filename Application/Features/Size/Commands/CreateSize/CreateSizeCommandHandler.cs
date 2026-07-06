@@ -2,7 +2,7 @@
 using Application.Common.Interfaces.Repositories;
 using Application.Features.Size.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Classification;
 using MediatR;
 
 namespace Application.Features.Size.Commands.CreateSize;
@@ -29,7 +29,7 @@ public class CreateSizeCommandHandler
         CancellationToken cancellationToken)
     {
         // CREATE ENTITY
-        var size = _mapper.Map<Domain.Entities.Size>(request);
+        var size = _mapper.Map<Domain.Entities.Classification.Size>(request);
 
         // CREATE TRANSLATION
         var translation = _mapper.Map<SizeTranslation>(request);

@@ -1,5 +1,6 @@
 ﻿using Application.Common.Interfaces.Repositories;
 using Application.Dtos;
+using Domain.Entities.Identity;
 using MediatR;
 
 namespace Application.Features.Auth.Queries.GetUsersList;
@@ -71,7 +72,7 @@ public class GetUsersListHandler : IRequestHandler<GetUsersListQuery, PaginatedR
         };
     }
 
-    private IQueryable<Domain.Entities.User> ApplySorting(IQueryable<Domain.Entities.User> query, string? sortBy, string? sortOrder)
+    private IQueryable<User> ApplySorting(IQueryable<User> query, string? sortBy, string? sortOrder)
     {
         var isDescending = sortOrder?.ToLower() == "desc";
 

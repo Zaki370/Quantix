@@ -1,6 +1,6 @@
 ﻿using Application.Common.Interfaces;
 using Application.Common.Interfaces.Repositories;
-using Domain.Entities;
+using Domain.Entities.Configuration;
 using Infrastructure.Persistence.Context;
 
 namespace Infrastructure.Persistence.Repositories;

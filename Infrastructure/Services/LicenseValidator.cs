@@ -1,7 +1,7 @@
 ﻿using System.Globalization;
 using System.Text.Json;
 using Application.Common.Interfaces;
-using Domain.Entities;
+using Domain.Entities.Licensing;
 using Infrastructure.Security;
 
 namespace Infrastructure.Services;

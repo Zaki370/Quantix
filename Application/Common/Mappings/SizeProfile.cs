@@ -2,7 +2,7 @@
 using Application.Features.Size.Commands.UpdateSize;
 using Application.Features.Size.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Classification;
 using Domain.Enums;
 
 namespace Application.Common.Mappings;

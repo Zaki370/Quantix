@@ -2,7 +2,7 @@
 using Application.Features.VariantImage.Commands.UpdateVariantImage;
 using Application.Features.VariantImage.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Catalog;
 
 namespace Application.Common.Mappings;
 
@@ -10,9 +10,9 @@ public class VariantImageProfile : Profile
 {
     public VariantImageProfile()
     {
-        CreateMap<CreateVariantImageCommand, VariantImage>();
-        CreateMap<UpdateVariantImageCommand, VariantImage>();
-        CreateMap<VariantImage, VariantImageResponseDto>();
+        CreateMap<CreateVariantImageCommand, ProductVariantImage>();
+        CreateMap<UpdateVariantImageCommand, ProductVariantImage>();
+        CreateMap<ProductVariantImage, VariantImageResponseDto>();
     }
 }
 

@@ -8,20 +8,14 @@ using Application.Features.Roles.Queries.GetAllRoles;
 using Application.Features.Roles.Queries.GetAvailablePermissions;
 using Application.Features.Roles.Queries.GetRoleById;
 using Domain.Enums;
-using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers.v2;
 
 [Authorize]
-[ApiController]
-[Route("api/v2/roles")]
-public class RolesController : ControllerBase
-{
-    private ISender? _mediator;
-    protected ISender Mediator => _mediator ??= HttpContext.RequestServices.GetRequiredService<ISender>();
-
+public class RolesController : BaseApiController
+{    
     /// <summary>Alle Rollen mit ihren Permissions auflisten.</summary>
     [HasPermission(Permission.ManageRoles)]
     [HttpGet]

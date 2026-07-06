@@ -2,8 +2,7 @@
 using Application.Features.Brand.Commands.UpdateBrand;
 using Application.Features.Brand.Dtos;
 using AutoMapper;
-using Domain.Entities;
-using Domain.Enums;
+using Domain.Entities.Classification;
 
 namespace Application.Common.Mappings;
 
@@ -11,90 +10,77 @@ public class BrandProfile : Profile
 {
     public BrandProfile()
     {
-        //
-        // Brand → BrandResponseDto (mit Fallback)
-        //
+        // =========================
+        // Brand → DTO
+        // =========================
         CreateMap<Brand, BrandResponseDto>()
-            .ForMember(dest => dest.Name, opt => opt.MapFrom((src, dest, _, ctx) =>
-            {
-                var lang = (Language)ctx.Items["lang"];
+            .ForMember(d => d.Name,
+                o => o.MapFrom(s =>
+                    s.Translation != null
+                        ? s.Translation.Name
+                        : string.Empty))
 
-                var translation = src.Translations
-                    .FirstOrDefault(t => t.Language == lang)
-                    ?? src.Translations.First();
+            .ForMember(d => d.Description,
+                o => o.MapFrom(s =>
+                    s.Translation != null
+                        ? s.Translation.Description
+                        : null))
 
-                return translation.Name;
-            }))
-            .ForMember(dest => dest.Description, opt => opt.MapFrom((src, dest, _, ctx) =>
-            {
-                var lang = (Language)ctx.Items["lang"];
+            .ForMember(d => d.MetaTitle,
+                o => o.MapFrom(s =>
+                    s.Translation != null
+                        ? s.Translation.MetaTitle
+                        : null))
 
-                var translation = src.Translations
-                    .FirstOrDefault(t => t.Language == lang)
-                    ?? src.Translations.First();
+            .ForMember(d => d.MetaDescription,
+                o => o.MapFrom(s =>
+                    s.Translation != null
+                        ? s.Translation.MetaDescription
+                        : null));
 
-                return translation.Description;
-            }))
-            .ForMember(dest => dest.MetaTitle, opt => opt.MapFrom((src, dest, _, ctx) =>
-            {
-                var lang = (Language)ctx.Items["lang"];
-
-                var translation = src.Translations
-                    .FirstOrDefault(t => t.Language == lang)
-                    ?? src.Translations.First();
-
-                return translation.MetaTitle;
-            }))
-            .ForMember(dest => dest.MetaDescription, opt => opt.MapFrom((src, dest, _, ctx) =>
-            {
-                var lang = (Language)ctx.Items["lang"];
-
-                var translation = src.Translations
-                    .FirstOrDefault(t => t.Language == lang)
-                    ?? src.Translations.First();
-
-                return translation.MetaDescription;
-            }));
-
-
-        //
-        // CreateBrandCommand → Brand
-        //
+        // =========================
+        // CreateBrand → Brand
+        // =========================
         CreateMap<CreateBrandCommand, Brand>()
-            .ForMember(dest => dest.Id, opt => opt.Ignore())
-            .ForMember(dest => dest.Translations, opt => opt.Ignore())
-            .ForMember(dest => dest.Products, opt => opt.Ignore())
-            .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
-            .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore());
+            .ForMember(d => d.Id, o => o.Ignore())
+            .ForMember(d => d.Translations, o => o.Ignore())
+            .ForMember(d => d.Products, o => o.Ignore())
+            .ForMember(d => d.CreatedAt, o => o.Ignore())
+            .ForMember(d => d.UpdatedAt, o => o.Ignore());
 
-
-        //
-        // CreateBrandCommand → BrandTranslation
-        //
+        // =========================
+        // CreateBrand → Translation
+        // =========================
         CreateMap<CreateBrandCommand, BrandTranslation>()
-            .ForMember(dest => dest.Id, opt => opt.Ignore())
-            .ForMember(dest => dest.BrandId, opt => opt.Ignore())
-            .ForMember(dest => dest.Brand, opt => opt.Ignore())
-            .ForMember(dest => dest.Language, opt => opt.MapFrom(src => src.Language));
+            .ForMember(d => d.Id, o => o.Ignore())
+            .ForMember(d => d.BrandId, o => o.Ignore())
+            .ForMember(d => d.Brand, o => o.Ignore())
+            .ForMember(d => d.Language, o => o.MapFrom(s => s.Language))
+            .ForMember(d => d.Name, o => o.MapFrom(s => s.Name))
+            .ForMember(d => d.Description, o => o.MapFrom(s => s.Description))
+            .ForMember(d => d.MetaTitle, o => o.MapFrom(s => s.MetaTitle))
+            .ForMember(d => d.MetaDescription, o => o.MapFrom(s => s.MetaDescription));
 
-
-        //
-        // UpdateBrandCommand → Brand
-        //
+        // =========================
+        // UpdateBrand → Brand
+        // =========================
         CreateMap<UpdateBrandCommand, Brand>()
-            .ForMember(dest => dest.Translations, opt => opt.Ignore())
-            .ForMember(dest => dest.Products, opt => opt.Ignore())
-            .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
-            .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore());
+            .ForMember(d => d.Translations, o => o.Ignore())
+            .ForMember(d => d.Products, o => o.Ignore())
+            .ForMember(d => d.CreatedAt, o => o.Ignore())
+            .ForMember(d => d.UpdatedAt, o => o.Ignore());
 
-
-        //
-        // UpdateBrandCommand → BrandTranslation
-        //
+        // =========================
+        // UpdateBrand → Translation
+        // =========================
         CreateMap<UpdateBrandCommand, BrandTranslation>()
-            .ForMember(dest => dest.Id, opt => opt.Ignore())
-            .ForMember(dest => dest.BrandId, opt => opt.Ignore())
-            .ForMember(dest => dest.Brand, opt => opt.Ignore())
-            .ForMember(dest => dest.Language, opt => opt.MapFrom(src => src.Language));
+            .ForMember(d => d.Id, o => o.Ignore())
+            .ForMember(d => d.BrandId, o => o.Ignore())
+            .ForMember(d => d.Brand, o => o.Ignore())
+            .ForMember(d => d.Language, o => o.MapFrom(s => s.Language))
+            .ForMember(d => d.Name, o => o.MapFrom(s => s.Name))
+            .ForMember(d => d.Description, o => o.MapFrom(s => s.Description))
+            .ForMember(d => d.MetaTitle, o => o.MapFrom(s => s.MetaTitle))
+            .ForMember(d => d.MetaDescription, o => o.MapFrom(s => s.MetaDescription));
     }
 }

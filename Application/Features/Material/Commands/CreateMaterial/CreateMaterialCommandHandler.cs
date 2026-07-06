@@ -2,7 +2,7 @@
 using Application.Common.Interfaces.Repositories;
 using Application.Features.Material.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Classification;
 using MediatR;
 
 namespace Application.Features.Material.Commands.CreateMaterial;
@@ -29,7 +29,7 @@ public class CreateMaterialCommandHandler
         CancellationToken cancellationToken)
     {
         // CREATE ENTITY
-        var material = _mapper.Map<Domain.Entities.Material>(request);
+        var material = _mapper.Map<Domain.Entities.Classification.Material>(request);
 
         // CREATE TRANSLATION
         var translation = _mapper.Map<MaterialTranslation>(request);

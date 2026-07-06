@@ -1416,7 +1416,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("ProductVariants", (string)null);
                 });
 
-            modelBuilder.Entity("Domain.Entities.ProductVariantAttributeDefinition", b =>
+            modelBuilder.Entity("Domain.Entities.Definition", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1440,7 +1440,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("ProductVariantAttributeDefinitions");
                 });
 
-            modelBuilder.Entity("Domain.Entities.ProductVariantAttributeOption", b =>
+            modelBuilder.Entity("Domain.Entities.ValueOption", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1763,7 +1763,7 @@ namespace Infrastructure.Migrations
                     b.Property<string>("ReceivedFrom")
                         .HasColumnType("text");
 
-                    b.Property<Guid>("StockId")
+                    b.Property<Guid>("VariantStockId")
                         .HasColumnType("uuid");
 
                     b.Property<string>("SupplierBatchNumber")
@@ -1777,9 +1777,9 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("ReceivedAt");
 
-                    b.HasIndex("StockId");
+                    b.HasIndex("VariantStockId");
 
-                    b.HasIndex("StockId", "BatchNumber")
+                    b.HasIndex("VariantStockId", "BatchNumber")
                         .IsUnique();
 
                     b.ToTable("StockBatches", (string)null);
@@ -2144,7 +2144,7 @@ namespace Infrastructure.Migrations
                     b.UseTphMappingStrategy();
                 });
 
-            modelBuilder.Entity("Domain.Entities.VariantImage", b =>
+            modelBuilder.Entity("Domain.Entities.ProductVariantImage", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -2827,20 +2827,20 @@ namespace Infrastructure.Migrations
                     b.Navigation("UnitOfMeasure");
                 });
 
-            modelBuilder.Entity("Domain.Entities.ProductVariantAttributeOption", b =>
+            modelBuilder.Entity("Domain.Entities.ValueOption", b =>
                 {
-                    b.HasOne("Domain.Entities.ProductVariantAttributeDefinition", "AttributeDefinition")
+                    b.HasOne("Domain.Entities.Definition", "Definition")
                         .WithMany("Options")
                         .HasForeignKey("AttributeDefinitionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("AttributeDefinition");
+                    b.Navigation("Definition");
                 });
 
             modelBuilder.Entity("Domain.Entities.ProductVariantAttributeValue", b =>
                 {
-                    b.HasOne("Domain.Entities.ProductVariantAttributeDefinition", "Definition")
+                    b.HasOne("Domain.Entities.Definition", "Definition")
                         .WithMany()
                         .HasForeignKey("AttributeDefinitionId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2852,7 +2852,7 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Domain.Entities.ProductVariantAttributeOption", null)
+                    b.HasOne("Domain.Entities.ValueOption", null)
                         .WithMany()
                         .HasForeignKey("ValueOptionId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -2923,13 +2923,13 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.StockBatch", b =>
                 {
-                    b.HasOne("Domain.Entities.VariantStock", "Stock")
+                    b.HasOne("Domain.Entities.VariantStock", "VariantStock")
                         .WithMany("Batches")
-                        .HasForeignKey("StockId")
+                        .HasForeignKey("VariantStockId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Stock");
+                    b.Navigation("VariantStock");
                 });
 
             modelBuilder.Entity("Domain.Entities.StoreWarehouse", b =>
@@ -3006,7 +3006,7 @@ namespace Infrastructure.Migrations
                     b.Navigation("Unit");
                 });
 
-            modelBuilder.Entity("Domain.Entities.VariantImage", b =>
+            modelBuilder.Entity("Domain.Entities.ProductVariantImage", b =>
                 {
                     b.HasOne("Domain.Entities.ProductVariant", "ProductVariant")
                         .WithMany("VariantImages")
@@ -3203,7 +3203,7 @@ namespace Infrastructure.Migrations
                     b.Navigation("VariantImages");
                 });
 
-            modelBuilder.Entity("Domain.Entities.ProductVariantAttributeDefinition", b =>
+            modelBuilder.Entity("Domain.Entities.Definition", b =>
                 {
                     b.Navigation("Options");
                 });

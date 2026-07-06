@@ -1,6 +1,6 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
-using Domain.Entities;
+using Domain.Entities.Licensing;
 
 namespace Infrastructure.Security;
 

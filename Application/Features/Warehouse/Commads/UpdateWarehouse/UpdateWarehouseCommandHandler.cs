@@ -3,7 +3,7 @@ using Application.Common.Interfaces;
 using Application.Common.Interfaces.Repositories;
 using Application.Features.Warehouse.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Inventory;
 using Domain.Enums;
 using MediatR;
 using System.Net;

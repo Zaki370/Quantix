@@ -1,7 +1,7 @@
-﻿using Domain.Entities;
+﻿using Domain.Entities.Catalog;
 
 namespace Application.Common.Interfaces.Repositories;
 
-public interface IVariantImageRepositoryCommand : IGenericRepositoryCommand<VariantImage>
+public interface IVariantImageRepositoryCommand : IGenericRepositoryCommand<ProductVariantImage>
 {
 }

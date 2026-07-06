@@ -8,14 +8,14 @@ namespace Application.Features.Brand.Queries.GetAllBrands;
 public class GetAllBrandsQueryHandler
     : IRequestHandler<GetAllBrandsQuery, IEnumerable<BrandResponseDto>>
 {
-    private readonly IBrandRepositoryQuery _brandQuery;
+    private readonly IBrandRepositoryQuery _query;
     private readonly IMapper _mapper;
 
     public GetAllBrandsQueryHandler(
         IBrandRepositoryQuery brandQuery,
         IMapper mapper)
     {
-        _brandQuery = brandQuery;
+        _query = brandQuery;
         _mapper = mapper;
     }
 
@@ -23,12 +23,10 @@ public class GetAllBrandsQueryHandler
     GetAllBrandsQuery request,
     CancellationToken cancellationToken)
     {
-        var brands = await _brandQuery.GetAllAsync(cancellationToken);
+        var brands = await _query.GetAllWithTranslationAsync(
+            request.Language,
+            cancellationToken);
 
-        return _mapper.Map<IEnumerable<BrandResponseDto>>(brands, opt =>
-        {
-            opt.Items["lang"] = request.Language;
-        });
+        return _mapper.Map<IEnumerable<BrandResponseDto>>(brands);
     }
-
 }

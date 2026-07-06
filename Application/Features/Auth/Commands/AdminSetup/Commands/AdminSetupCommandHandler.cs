@@ -2,6 +2,7 @@
 using Application.Common.Interfaces;
 using Application.Common.Interfaces.Repositories;
 using Domain.Entities;
+using Domain.Entities.Identity;
 using Domain.Enums;
 using MediatR;
 

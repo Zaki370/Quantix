@@ -1,9 +1,9 @@
-﻿using Domain.Entities;
+﻿using Domain.Entities.Catalog;
 
 namespace Application.Common.Interfaces.Repositories;
 
-public interface IVariantImageRepositoryQuery : IGenericRepositoryQuery<VariantImage>
+public interface IVariantImageRepositoryQuery : IGenericRepositoryQuery<ProductVariantImage>
 {
-    Task<IReadOnlyList<VariantImage>> GetByVariantIdAsync(Guid variantId, CancellationToken ct);
+    Task<IReadOnlyList<ProductVariantImage>> GetByVariantIdAsync(Guid variantId, CancellationToken ct);
     Task<bool> ProductVariantExistsAsync(Guid variantId, CancellationToken ct);
 }

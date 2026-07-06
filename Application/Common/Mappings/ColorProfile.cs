@@ -2,8 +2,7 @@
 using Application.Features.Color.Commands.UpdateColor;
 using Application.Features.Color.Dtos;
 using AutoMapper;
-using Domain.Entities;
-using Domain.Enums;
+using Domain.Entities.Classification;
 
 namespace Application.Common.Mappings;
 
@@ -11,60 +10,59 @@ public class ColorProfile : Profile
 {
     public ColorProfile()
     {
-        //
-        // Color → ColorResponseDto (mit Fallback)
-        //
+        // =========================
+        // Color → DTO
+        // =========================
         CreateMap<Color, ColorResponseDto>()
-            .ForMember(dest => dest.Name, opt => opt.MapFrom((src, dest, _, ctx) =>
-            {
-                var lang = (Language)ctx.Items["lang"];
+            .ForMember(d => d.Name,
+                o => o.MapFrom(s =>
+                    s.Translation != null
+                        ? s.Translation.Name
+                        : string.Empty))
 
-                var translation = src.Translations
-                    .FirstOrDefault(t => t.Language == lang)
-                    ?? src.Translations.First();
+        .ForMember(d => d.Description,
+                o => o.MapFrom(s =>
+                    s.Translation != null
+                        ? s.Translation.Description
+                        : null));
 
-                return translation.Name;
-            }));
-
-
-        //
-        // CreateColorCommand → Color
-        //
+        // =========================
+        // CreateColor → Color
+        // =========================
         CreateMap<CreateColorCommand, Color>()
-            .ForMember(dest => dest.Id, opt => opt.Ignore())
-            .ForMember(dest => dest.Translations, opt => opt.Ignore())
-            .ForMember(dest => dest.ProductVariants, opt => opt.Ignore())
-            .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
-            .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore());
+            .ForMember(d => d.Id, o => o.Ignore())
+            .ForMember(d => d.Translations, o => o.Ignore())
+            .ForMember(d => d.ProductVariants, o => o.Ignore())
+            .ForMember(d => d.CreatedAt, o => o.Ignore())
+            .ForMember(d => d.UpdatedAt, o => o.Ignore());
 
-
-        //
-        // CreateColorCommand → ColorTranslation
-        //
+        // =========================
+        // CreateColor → Translation
+        // =========================
         CreateMap<CreateColorCommand, ColorTranslation>()
-            .ForMember(dest => dest.Id, opt => opt.Ignore())
-            .ForMember(dest => dest.ColorId, opt => opt.Ignore())
-            .ForMember(dest => dest.Color, opt => opt.Ignore())
-            .ForMember(dest => dest.Language, opt => opt.MapFrom(src => src.Language));
+            .ForMember(d => d.Id, o => o.Ignore())
+            .ForMember(d => d.ColorId, o => o.Ignore())
+            .ForMember(d => d.Color, o => o.Ignore())
+            .ForMember(d => d.Language, o => o.MapFrom(s => s.Language))
+            .ForMember(d => d.Name, o => o.MapFrom(s => s.Name));
 
-
-        //
-        // UpdateColorCommand → Color
-        //
+        // =========================
+        // UpdateColor → Color
+        // =========================
         CreateMap<UpdateColorCommand, Color>()
-            .ForMember(dest => dest.Translations, opt => opt.Ignore())
-            .ForMember(dest => dest.ProductVariants, opt => opt.Ignore())
-            .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
-            .ForMember(dest => dest.UpdatedAt, opt => opt.Ignore());
+            .ForMember(d => d.Translations, o => o.Ignore())
+            .ForMember(d => d.ProductVariants, o => o.Ignore())
+            .ForMember(d => d.CreatedAt, o => o.Ignore())
+            .ForMember(d => d.UpdatedAt, o => o.Ignore());
 
-
-        //
-        // UpdateColorCommand → ColorTranslation
-        //
+        // =========================
+        // UpdateColor → Translation
+        // =========================
         CreateMap<UpdateColorCommand, ColorTranslation>()
-            .ForMember(dest => dest.Id, opt => opt.Ignore())
-            .ForMember(dest => dest.ColorId, opt => opt.Ignore())
-            .ForMember(dest => dest.Color, opt => opt.Ignore())
-            .ForMember(dest => dest.Language, opt => opt.MapFrom(src => src.Language));
+            .ForMember(d => d.Id, o => o.Ignore())
+            .ForMember(d => d.ColorId, o => o.Ignore())
+            .ForMember(d => d.Color, o => o.Ignore())
+            .ForMember(d => d.Language, o => o.MapFrom(s => s.Language))
+            .ForMember(d => d.Name, o => o.MapFrom(s => s.Name));
     }
 }

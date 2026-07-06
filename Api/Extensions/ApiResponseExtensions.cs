@@ -4,24 +4,19 @@ namespace Api.Extensions;
 
 public static class ApiResponseExtensions
 {
-    public static ApiResponse<object> ToApiResponse<T>(this T data, string? message = null)
+    public static ApiResponse<T> ToApiResponse<T>(this T data, string? message = null)
     {
-        return BuildResponse(data, message);
-    }
-
-    private static ApiResponse<object> BuildResponse<T>(T data, string? message)
-    {
-        var response = new ApiResponse<object>
+        var response = new ApiResponse<T>
         {
             Success = true,
             Message = message,
+            Data = data,
             Meta = new Meta
             {
                 Timestamp = DateTime.UtcNow
             }
         };
 
-        // Pagination erkennen
         if (data is not null && IsPaginatedResult(data))
         {
             dynamic paged = data;
@@ -30,11 +25,8 @@ public static class ApiResponseExtensions
             response.Meta.Page = paged.Page;
             response.Meta.PageSize = paged.PageSize;
             response.Meta.TotalCount = paged.TotalItems;
-
-            return response;
         }
 
-        response.Data = data;
         return response;
     }
 
@@ -42,9 +34,7 @@ public static class ApiResponseExtensions
     {
         var type = data.GetType();
 
-        if (!type.IsGenericType)
-            return false;
-
-        return type.GetGenericTypeDefinition().Name == "PagedResult`1";
+        return type.IsGenericType &&
+               type.GetGenericTypeDefinition().Name == "PagedResult`1";
     }
 }

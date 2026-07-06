@@ -3,7 +3,7 @@ using Application.Common.Interfaces;
 using Application.Common.Interfaces.Repositories;
 using Application.Features.Collection.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Catalog;
 using Domain.Enums;
 using MediatR;
 
@@ -14,17 +14,20 @@ public class CreateCollectionCommandHandler
 {
     private readonly ICollectionRepositoryCommand _command;
     private readonly ICollectionRepositoryQuery _query;
+    private readonly ISlugService _slugService;
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
 
     public CreateCollectionCommandHandler(
         ICollectionRepositoryCommand command,
         ICollectionRepositoryQuery query,
+        ISlugService slugService,
         IUnitOfWork unitOfWork,
         IMapper mapper)
     {
         _command = command;
         _query = query;
+        _slugService = slugService;
         _unitOfWork = unitOfWork;
         _mapper = mapper;
     }
@@ -33,30 +36,24 @@ public class CreateCollectionCommandHandler
         CreateCollectionCommand request,
         CancellationToken cancellationToken)
     {
-        // VALIDATION
-        if (!string.IsNullOrWhiteSpace(request.Slug) &&
-            await _query.ExistsBySlugAsync(request.Slug, cancellationToken))
-        {
-            throw new ConflictException(
-                ErrorCode.COLLECTION_SLUG_ALREADY_EXISTS,
-                $"Eine Kollektion mit dem Slug '{request.Slug}' existiert bereits.");
-        }
+        // 1) Slug automatisch generieren
+        var slug = await _slugService.GenerateUniqueSlugAsync(
+            request.Name,
+            cancellationToken);
 
-        // CREATE ENTITY
-        var entity = _mapper.Map<Domain.Entities.Collection>(request);
+        // 2) Entity erstellen
+        var entity = _mapper.Map<Domain.Entities.Catalog.Collection>(request);
+        entity.Slug = slug;
 
-        // CREATE TRANSLATION
+        // 3) Translation erstellen
         var translation = _mapper.Map<CollectionTranslation>(request);
         entity.Translations.Add(translation);
 
-        // SAVE
+        // 4) Speichern & committen
         await _command.AddAsync(entity, cancellationToken);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        // RESPONSE (mit Fallback)
-        return _mapper.Map<CollectionResponseDto>(entity, opt =>
-        {
-            opt.Items["lang"] = request.Language;
-        });
+        // 5) Response zurückgeben
+        return _mapper.Map<CollectionResponseDto>(entity);
     }
 }

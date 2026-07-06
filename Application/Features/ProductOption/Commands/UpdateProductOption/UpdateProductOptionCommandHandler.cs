@@ -5,6 +5,7 @@ using Application.Common.Interfaces.Repositories;
 using Application.Features.ProductOption.Dtos;
 using AutoMapper;
 using Domain.Entities;
+using Domain.Entities.Catalog;
 using Domain.Enums;
 using MediatR;
 

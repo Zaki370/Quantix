@@ -19,6 +19,7 @@ using Application.Features.Users.Commands.ResetLoginPassword;
 using Application.Features.Users.Dtos;
 using Application.Features.Users.Queries.GetInfoByToken;
 using Domain.Entities;
+using Domain.Entities.Identity;
 using Infrastructure.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Domain.Entities;
 using Domain.Enums;
 using Application.Common.Interfaces.Repositories;
 using Infrastructure.Persistence.Context;
+using Domain.Entities.Sales;
 
 namespace Infrastructure.Persistence.Repositories;
 

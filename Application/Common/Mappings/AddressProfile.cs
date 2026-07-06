@@ -2,7 +2,7 @@
 using Application.Features.Addresses.Commands.UpdateAddress;
 using Application.Features.Addresses.Dtos;
 using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.Customers;
 
 namespace Application.Common.Mappings;
 

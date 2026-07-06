@@ -2,6 +2,7 @@
 using Application.Common.Interfaces;
 using Application.Common.Interfaces.Repositories;
 using Domain.Entities;
+using Domain.Entities.Customers;
 using Domain.Enums;
 using MediatR;
 using Microsoft.Extensions.Logging;
@@ -95,7 +96,7 @@ public class UpdateOwnProfileCommandHandler : IRequestHandler<UpdateOwnerProfile
             if (match == null)
             {
                 _logger.LogInformation("Phone ADD {Number} user {UserId}", normalized, userId);
-                await _phoneCommand.AddAsync(new Domain.Entities.PhoneNumber
+                await _phoneCommand.AddAsync(new Domain.Entities.Customers.PhoneNumber
                 {
                     Id = Guid.NewGuid(),
                     OwnerId = userId,
